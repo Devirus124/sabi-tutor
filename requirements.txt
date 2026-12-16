@@ -1,0 +1,1 @@
+fastapi>=0.115\nuvicorn[standard]>=0.30\nhttpx>=0.27\nwebsockets>=12\n# optional: twilio-agent-connect[server]\n
