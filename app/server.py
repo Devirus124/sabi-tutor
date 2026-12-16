@@ -1,11 +1,12 @@
 import os,json
 from fastapi import FastAPI,WebSocket,Request,Response
+from fastapi.responses import HTMLResponse
 from .tutor import Tutor,Session,GREETING
 from .twiml import voice_twiml,transfer_twiml
 app=FastAPI(title="Sabi Tutor - Twilio Voice AI")
 tutor=Tutor(); sessions={}
-@app.get("/")
-def root(): return {"agent":"Sabi Tutor","status":"live","health":"/health","voice_webhook":"/voice"}
+@app.get("/",response_class=HTMLResponse)
+def root(): return "<html><head><title>Sabi Tutor</title><meta name=viewport content='width=device-width,initial-scale=1'></head><body style='font-family:sans-serif;background:#0f172a;color:white;text-align:center;padding:60px 20px'><h1>Sabi Tutor</h1><p>Pidgin/English Voice AI Tutor</p><p>Status: LIVE</p><p>Twilio Voice AI Hackathon entry by Elijah Otor</p></body></html>"
 @app.get("/health")
 def health(): return {"ok":True,"agent":"sabi-tutor"}
 @app.post("/voice")
