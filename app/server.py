@@ -4,6 +4,8 @@ from .tutor import Tutor,Session,GREETING
 from .twiml import voice_twiml,transfer_twiml
 app=FastAPI(title="Sabi Tutor - Twilio Voice AI")
 tutor=Tutor(); sessions={}
+@app.get("/")
+def root(): return {"agent":"Sabi Tutor","status":"live","health":"/health","voice_webhook":"/voice"}
 @app.get("/health")
 def health(): return {"ok":True,"agent":"sabi-tutor"}
 @app.post("/voice")
