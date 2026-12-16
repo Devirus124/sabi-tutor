@@ -22,12 +22,6 @@ async def ws(websocket:WebSocket):
  await websocket.send_json({"type":"text","token":GREETING,"last":True})
  while True:
   try: msg=json.loads(await websocket.receive_text())
-files["LICENSE"]="MIT License
-
-Copyright (c) 2026 Elijah Otor
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software, to deal in the Software without restriction, subject to including this notice. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND.
-"
   except Exception: break
   if msg.get("type")=="setup":
    session.call_sid=msg.get("callSid",""); sessions[session.call_sid]=session
